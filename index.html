@@ -493,4 +493,360 @@
               </p>
               <strong>من زين إلى لولو — 🫂❣️Love You My Pearl❣️🫂</strong>
             </div>
-          </sec
+          tion>
+        </section>
+      </section>
+    </section>
+    <div class="ornament" style="margin-top:22px;">✦ ❦ ✦</div>
+  </main>
+
+  <div id="lightbox" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:9999; place-items:center; padding:18px;">
+    <button id="closeLightbox" type="button" aria-label="إغلاق" style="position:fixed; top:18px; left:18px; background:#e8c285; color:#180811; border:none; border-radius:999px; padding:8px 16px; font-weight:700; cursor:pointer;">✕ إغلاق</button>
+    <img id="lightboxImg" src="" alt="صورة مكبرة" style="max-width:96vw; max-height:88vh; border-radius:16px; object-fit:contain; box-shadow:0 20px 60px rgba(0,0,0,0.7);" />
+  </div>
+
+  <script>
+    (function () {
+      const sinceMs = Date.UTC(2026, 2, 6, 21, 0, 0);
+      const nextYearMs = Date.UTC(2026, 11, 31, 21, 0, 0);
+      let mode = "since";
+      let timerId = null;
+
+      function pad2(n) {
+        return String(Math.max(0, Math.floor(n))).padStart(2, "0");
+      }
+
+      function renderCounter() {
+        const label = document.getElementById("counterLabel");
+        const dEl = document.getElementById("days");
+        const hEl = document.getElementById("hours");
+        const mEl = document.getElementById("minutes");
+        const sEl = document.getElementById("seconds");
+        if (!dEl || !hEl || !mEl || !sEl) return;
+
+        const now = Date.now();
+        const diffSec = Math.max(0, Math.floor(((mode === "since" ? now - sinceMs : nextYearMs - now)) / 1000));
+        if (label) label.textContent = mode === "since" ? "منذ 7 آذار 2026" : "المتبقي لبداية 2027";
+        dEl.textContent = String(Math.floor(diffSec / 86400));
+        hEl.textContent = pad2((diffSec % 86400) / 3600);
+        mEl.textContent = pad2((diffSec % 3600) / 60);
+        sEl.textContent = pad2(diffSec % 60);
+      }
+
+      function initCounter() {
+        const btn = document.getElementById("toggleCounterMode");
+        if (btn && !btn.dataset.ready) {
+          btn.dataset.ready = "1";
+          btn.addEventListener("click", function () {
+            mode = mode === "since" ? "nextYear" : "since";
+            btn.textContent = mode === "since" ? "تبديل لـ 2027" : "العودة لـ 7 آذار";
+            renderCounter();
+          });
+        }
+        renderCounter();
+        if (timerId) clearInterval(timerId);
+        timerId = setInterval(renderCounter, 1000);
+      }
+
+      initCounter();
+      document.addEventListener("DOMContentLoaded", initCounter);
+      window.addEventListener("pageshow", initCounter);
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) renderCounter();
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const verses = [
+        ["يا لؤلؤاً أشرقت أيّامُنا معهُ ...", "فصارَ عُمري ربيعاً في مَحانيها"],
+        ["ما كنتُ أحسبُ أنَّ الحظَّ يُسعِدُني ...", "حتى التقتكِ عُيوني في أمانيها"],
+        ["في عينِكِ البُنِّيِّ الواسِعِ السّاجي ...", "أسرارُ دِفءٍ تَداوي كلَّ مَن فيها"],
+        ["بُنِّيَّةُ اللّونِ تَحكي قِصَّةَ قَمَرٍ ...", "غارَت نُجومُ السَّما مِن سِحرِ ما فيها"],
+        ["وشَعرُكِ الطَّويلُ المَنسابُ في تَرَفٍ ...", "لَيلٌ حَنونٌ على الأكتافِ يُؤويها"],
+        ["كأنَّما اللَّيلُ ألقى فوقَ مِئزَرِها ...", "حَريرَ مِسكٍ يَفوحُ العِطرُ تِيها"],
+        ["وصَوتُكِ النَّاعمُ العَذبُ الذي هَمَسَت ...", "بِهِ السَّكينةُ في رُوحي تُناجيها"],
+        ["إذا نَطَقتِ تَلاشى كلُّ مُزعِجَةٍ ...", "وصارَتِ الدّنيا ألحاناً أُغَنّيها"],
+        ["وفي بَراءَةِ حَركاتٍ تُرافِقُها ...", "طُفولَةٌ تَسحَرُ الألبابَ تُحييها"],
+        ["عَفوِيَّةُ الخُطوِ في دَلِّ الصِّبا فَتَنَت ...", "قَلباً يُحبُّ النَّقاءَ الحُرَّ يَحميها"],
+        ["كَمْ أفرَحُ اليومَ أنَّ اللهَ قَدَّرَنا ...", "أن نَلتَقي في دُروبٍ طابَ ماضيها"],
+        ["أَيّامُنا يا رَفيقَةَ الرّوحِ قَد نُسِجَت ...", "مِن خَيطِ نُورٍ وفَرحٍ لا يُضاهيها"],
+        ["ما مَرَّ يَومٌ وقَلبِي عَنكِ مُنصَرِفٌ ...", "إلّا وعَيناكِ مِرآتي وما فيها"],
+        ["أَشكُرُ رَبّي على حَظّي ومَكْسَبِهِ ...", "إِذ كُنتِ أَغلى الهَدايا في عَطاياها"],
+        ["يَكفي مِنَ العُمرِ أَنّي فيكِ مُبتَهِجٌ ...", "وأنَّ قَلبِيَ مَسكونٌ بِراويها"],
+        ["يا بَسمَةَ الفَجرِ كَمْ رَمَّمتِ خاطِرَتي ...", "وكَمْ مَحَوتِ الهُمومَ الَّتي أُداريها"],
+        ["في لَمسَةِ الكَفِّ مِنكِ الرُّوحُ تَستَكِنُ ...", "كأنَّما الكَونُ يَغفو في نَواحيها"],
+        ["وإِنْ تَبَسَّمتِ ضاقَت كُلُّ قافِيَتي ...", "فَكَيفَ أَوصِفُ شَمساً في مَعانيها"],
+        ["لا يُشبِهُ الوَردُ خَدَّيكِ إِذا خَجِلا ...", "ولا الغَمامُ يَدانِي نُبلَ طارِيها"],
+        ["دَعَوتُ رَبّي لَكِ الخَيراتِ أَجمَعَها ...", "وَفَرحَةً تَملَأُ الأَيّامَ تَرويها"],
+        ["يا رَبِّ فاحفَظْ لَها قَلباً يُفيضُ نَداً ...", "واجعَلْ مَسارَ التُّقى دَوماً يَهديها"],
+        ["واكتُبْ لَها السَّعدَ في كُلِّ الخُطى أَبَداً ...", "لا يَعرفُ الحُزنُ دَرباً نَحوَ مَرسيها"],
+        ["وأَدِمْ عَلى وَجهِها البَسَّامِ عافِيَةً ...", "تُضيءُ دَربَ الحَياةِ في تَواليها"],
+        ["ووَفِّقِ اللَّهُ في أَحلامِها كَرَماً ...", "حتّى تَنالَ الذي في النَّفسِ تُخفيها"],
+        ["لا يَذقْ قَلبُكِ ضِيقاً أو مُكَدِّرَةً ...", "بَل يُزهِرُ الوَردُ في أَرْجاءِ واديها"],
+        ["عَهدي عَلَيَّ بِصَونِ الحُبِّ مُقتَدِراً ...", "لا أَنقُضُ الوَعدَ مَهْما طالَ باقيها"],
+        ["أُصونُ قَلبَكِ في عَينَيَّ مَكرُمَةً ...", "وفي ضُلوعِي مَقامٌ لا يُعاديها"],
+        ["وَلَو تَغَيَّرَ وَجهُ الدَّهرِ في زَمَنٍ ...", "يَبقى فُؤاديَ مَشدوداً لِغاليها"],
+        ["أَنا الوَفِيُّ إذا مالتْ بِنا سُبُلٌ ...", "وأَنا السَّنَدُ الذي يَحمي مَبانيها"],
+        ["لا تَخشَ رُوحُكِ مِن بُعدٍ ومِن قَلَقٍ ...", "ما دُمتُ حَيّاً فَأَنا الدِّرعُ راعيها"],
+        ["جَمَّعتُ فيكِ مَعاني الحُبِّ قاطِبَةً ...", "فَكُنتِ بَدرَ اللَّيالي في تَدانيها"],
+        ["يا نَغمَةً في سُكونِ اللَّيلِ أَسمَعُها ...", "تَشفي الجِراحَ التي أَعيَيتُ أُداويها"],
+        ["كُلُّ التَّفاصيلِ فيكِ اليومَ تُسعِدُني ...", "حَتّى السُّكوتُ جَميلٌ في حَواشيها"],
+        ["شَعرٌ تَمَوَّجَ كالأَحلامِ مُنسَدِلاً ...", "يَسري كَنَسْمَةِ صَيفٍ في مَراسيها"],
+        ["وعَينُكِ البُنِّيَّةُ السَّمراءُ قد كُتِبَت ...", "فِيها قَصائدُ شَوقٍ لَستُ أُخليها"],
+        ["إذا نَظَرتُ إِلَيها ضاعَ مُرتَكِبي ...", "وصارَ عَقلي سَجِيناً في مَجاريها"],
+        ["وحُلوَةُ الصَّوتِ لو غَنَّتْ لِمُنْكَسِرٍ ...", "لَعادَ يَضحَكُ مِن فَرطِ أَغانيها"],
+        ["حَرَكاتُها في بَراءَتِها تُذَكِّرُني ...", "بِنَورَسِ البَحرِ يَلهو في شَواطيها"],
+        ["أُحِبُّ طَبعَكِ إِنْ مَالَ الهَوى وَهَفَا ...", "وإِنْ تَعَدَّتْ ظُروفٌ في تَناهيها"],
+        ["فَما الجَمالُ سِوى روحٍ تُزَيِّنُها ...", "وأَنتِ رُوحُ الجَمالِ في مَعاليها"],
+        ["مَرَّت بِنا أَيّامٌ كُلُّها شَغَفٌ ...", "أَزهى مِنَ الصُّبحِ إِذْ تَبدو نَواحيها"],
+        ["نَحكي ونَضحَكُ حَتّى تَنتَهي سُحُبٌ ...", "ويُصبِحُ الوَقتُ أَحلى مِن تَمنّيها"],
+        ["لَم أَرَ مِثلَكِ في الدّنيا وَلَو طَلَبَتْ ...", "عَينايَ كُلَّ البَرايا في مَراميها"],
+        ["أَنتِ الأَمانُ الَّذي يَلتَذُّ خاطِرِي ...", "بِالقُربِ مِنهُ إِذا ثارَت مَعاصيها"],
+        ["أَدعو الإِلَهَ بِأَنْ تَبقَي لي وَطَناً ...", "تَحيا بِهِ الرُّوحُ تَغفو في مَرافيها"],
+        ["وأن يُبارِكَ في عُمري ومَوعِدِنا ...", "لِتَكبُرَ الفَرحَةُ الكُبرى ونُحييها"],
+        ["فَلا تَغِيبِي عَنِ القَلبِ الذي وَهَبَتْ ...", "لَكِ المَوَدَّةَ أَصدَقُ ما يُلاقيها"],
+        ["تَبْقِينَ لؤلؤتي ومُدَلَّلَتي ...", "ولولو العُمرِ في حاضِرها وآتيها"],
+        ["وذاكَ عَهدي إِلى يَومِ اللِّقا أَبَداً ...", "أَصونُ وُدَّكِ مَهْما طالتْ لَياليها"],
+        ["يا رَبِّ فاجعَلْ هَوانا في رِضاكَ مَعاً ...", "وَبَلِّغِ الرُّوحَ أَحلى ما يُناديها"]
+      ];
+
+      const verseList = document.getElementById("verseList");
+      if (verseList) {
+        const frag = document.createDocumentFragment();
+        verses.forEach(([s1, s2], idx) => {
+          const div = document.createElement("div");
+          div.className = "verse";
+          div.innerHTML = `<span class="verse-num">${idx + 1}.</span><span class="verse-hemistich">${s1}</span><span class="verse-hemistich">${s2}</span>`;
+          frag.appendChild(div);
+        });
+        verseList.appendChild(frag);
+      }
+
+      const snowCanvas = document.getElementById("snowFX");
+      const sctx = snowCanvas ? snowCanvas.getContext("2d") : null;
+      let snowFlakes = [];
+
+      function resizeSnow() {
+        if (!snowCanvas || !sctx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        snowCanvas.width = window.innerWidth * dpr;
+        snowCanvas.height = window.innerHeight * dpr;
+        sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.min(110, Math.max(45, Math.floor(window.innerWidth / 14)));
+        snowFlakes = Array.from({ length: count }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: 1.1 + Math.random() * 2.8,
+          vy: 0.45 + Math.random() * 1.15,
+          vx: (Math.random() - 0.5) * 0.45,
+          phase: Math.random() * Math.PI * 2,
+          sparkle: 0.015 + Math.random() * 0.03
+        }));
+      }
+      resizeSnow();
+      window.addEventListener("resize", resizeSnow);
+
+      function drawSnow() {
+        if (snowCanvas && sctx) {
+          sctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          for (const f of snowFlakes) {
+            f.y += f.vy;
+            f.phase += f.sparkle;
+            f.x += f.vx + Math.sin(f.phase) * 0.35;
+            if (f.y > window.innerHeight + 10) { f.y = -10; f.x = Math.random() * window.innerWidth; }
+            if (f.x < -10) f.x = window.innerWidth + 10;
+            if (f.x > window.innerWidth + 10) f.x = -10;
+            const alpha = 0.25 + (Math.sin(f.phase) * 0.5 + 0.5) * 0.65;
+            sctx.save();
+            sctx.globalAlpha = alpha;
+            sctx.fillStyle = "#f8e2b7";
+            sctx.shadowColor = "rgba(232, 194, 133, 0.85)";
+            sctx.shadowBlur = f.r * 3.5;
+            sctx.beginPath();
+            sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            sctx.fill();
+            sctx.restore();
+          }
+        }
+        requestAnimationFrame(drawSnow);
+      }
+      requestAnimationFrame(drawSnow);
+
+      const canvas = document.getElementById("heartFX");
+      const ctx = canvas ? canvas.getContext("2d") : null;
+      let rafId = null;
+
+      function resizeCanvas() {
+        if (!canvas || !ctx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      function drawHeart(x, y, size, color, alpha, rot) {
+        if (!ctx) return;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const s = size;
+        ctx.moveTo(0, s * 0.35);
+        ctx.bezierCurveTo(-s * 0.55, -s * 0.25, -s * 1.15, s * 0.35, 0, s * 1.15);
+        ctx.bezierCurveTo(s * 1.15, s * 0.35, s * 0.55, -s * 0.25, 0, s * 0.35);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function sampleWordTargets(word, count) {
+        const off = document.createElement("canvas");
+        const octx = off.getContext("2d");
+        const w = Math.max(200, Math.min(window.innerWidth * 0.9, 760));
+        const h = 220;
+        off.width = w;
+        off.height = h;
+        const fontSize = Math.min(116, Math.floor(w / (word.length * 0.65 || 1)));
+        octx.fillStyle = "#fff";
+        octx.textAlign = "center";
+        octx.textBaseline = "middle";
+        octx.font = `700 ${fontSize}px "Aref Ruqaa", "Amiri", serif`;
+        octx.fillText(word, w / 2, h / 2);
+
+        const data = octx.getImageData(0, 0, w, h).data;
+        const pts = [];
+        for (let y = 0; y < h; y += 4) {
+          for (let x = 0; x < w; x += 4) {
+            if (data[(y * w + x) * 4 + 3] > 140) {
+              pts.push({ x: (window.innerWidth - w) / 2 + x, y: window.innerHeight * 0.42 - h / 2 + y });
+            }
+          }
+        }
+        if (!pts.length) return Array.from({ length: count }, () => ({ x: window.innerWidth / 2, y: window.innerHeight / 2 }));
+        return Array.from({ length: count }, (_, i) => pts[Math.floor((i / count) * pts.length) % pts.length]);
+      }
+
+      function playHeartWordBurst(originX, originY, word, accentColor, onDone) {
+        if (!canvas || !ctx) { if (typeof onDone === "function") onDone(); return; }
+        if (rafId) cancelAnimationFrame(rafId);
+        canvas.style.display = "block";
+        const total = 240;
+        const targets = sampleWordTargets(word, total);
+        const palette = [accentColor, "#f8e2b7", "#e65b7d", "#ffffff"];
+
+        const particles = Array.from({ length: total }, (_, i) => {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 3 + Math.random() * 11;
+          return {
+            x: originX, y: originY,
+            vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 2.5,
+            tx: targets[i].x + (Math.random() - 0.5) * 3,
+            ty: targets[i].y + (Math.random() - 0.5) * 3,
+            size: 4.5 + Math.random() * 5.5,
+            rot: (Math.random() - 0.5) * 0.7,
+            color: palette[i % palette.length]
+          };
+        });
+
+        const start = performance.now();
+        const explodeMs = 540, formMs = 1100, holdMs = 800, fadeMs = 700;
+        const totalMs = explodeMs + formMs + holdMs + fadeMs;
+
+        function frame(now) {
+          const t = now - start;
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          let alpha = 1;
+          if (t > explodeMs + formMs + holdMs) alpha = 1 - (t - (explodeMs + formMs + holdMs)) / fadeMs;
+
+          for (const p of particles) {
+            if (t < explodeMs) {
+              p.x += p.vx; p.y += p.vy; p.vx *= 0.94; p.vy *= 0.94;
+            } else {
+              const ease = t < explodeMs + formMs ? 0.085 : 0.16;
+              p.x += (p.tx - p.x) * ease; p.y += (p.ty - p.y) * ease;
+            }
+            drawHeart(p.x, p.y, p.size, p.color, alpha, p.rot);
+          }
+
+          if (t < totalMs) {
+            rafId = requestAnimationFrame(frame);
+          } else {
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+            canvas.style.display = "none";
+            if (typeof onDone === "function") onDone();
+          }
+        }
+        rafId = requestAnimationFrame(frame);
+      }
+
+      function bindEnvelope(btnId, wrapId, panelId) {
+        const btn = document.getElementById(btnId);
+        const wrap = document.getElementById(wrapId);
+        const panel = document.getElementById(panelId);
+        if (!btn || !wrap || !panel) return;
+        btn.addEventListener("click", () => {
+          if (btn.dataset.busy === "1") return;
+          btn.dataset.busy = "1";
+          btn.classList.add("bursting");
+          const rect = btn.getBoundingClientRect();
+          playHeartWordBurst(
+            rect.left + rect.width / 2,
+            rect.top + rect.height / 2,
+            btn.dataset.word || "لؤلؤتي",
+            btn.dataset.color || "#f5c2cf",
+            () => {
+              wrap.classList.add("dismissed");
+              panel.classList.add("open");
+              btn.dataset.busy = "0";
+            }
+          );
+        });
+      }
+      bindEnvelope("openEnv1", "wrapEnv1", "panelEnv1");
+      bindEnvelope("openEnv2", "wrapEnv2", "panelEnv2");
+      bindEnvelope("openEnv3", "wrapEnv3", "panelEnv3");
+      bindEnvelope("openEnv4", "wrapEnv4", "panelEnv4");
+
+      document.querySelectorAll(".restore-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          const wrap = document.getElementById(b.dataset.wrap);
+          const panel = document.getElementById(b.dataset.panel);
+          if (!wrap || !panel) return;
+          const trig = wrap.querySelector(".envelope-trigger");
+          if (trig) trig.classList.remove("bursting");
+          wrap.classList.remove("dismissed");
+          panel.classList.remove("open");
+        });
+      });
+
+      const toggleVersesBtn = document.getElementById("toggleVersesBtn");
+      if (toggleVersesBtn && verseList) {
+        toggleVersesBtn.addEventListener("click", () => {
+          verseList.style.display = verseList.style.display === "none" ? "block" : "none";
+        });
+      }
+
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const closeLightbox = document.getElementById("closeLightbox");
+      if (lightbox && lightboxImg && closeLightbox) {
+        document.querySelectorAll("img.zoomable").forEach((img) => {
+          img.addEventListener("click", () => {
+            lightboxImg.src = img.src;
+            lightbox.style.display = "grid";
+          });
+        });
+        function hideLightbox() { lightbox.style.display = "none"; lightboxImg.src = ""; }
+        closeLightbox.addEventListener("click", hideLightbox);
+        lightbox.addEventListener("click", (e) => { if (e.target === lightbox) hideLightbox(); });
+      }
+    })();
+  </script>
+</body>
+</html>
