@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&#8203;</title>
+    <!-- استدعاء Tailwind CSS للتصميم المتجاوب والحديث -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استدعاء خطوط عربية رومانسية وأنيقة من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        oud: '#3d2314',
+                        deepOud: '#2b180e',
+                        softGold: '#c9a25e',
+                        lightGold: '#e5cf9b',
+                        ivory: '#faf6ef',
+                        warmPaper: '#fffdf9',
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تنسيقات مجلة فنية فاخرة بألوان العاجي والعودي والذهبي */
+        body {
+            background-color: #faf6ef;
+            background-image: radial-gradient(rgba(61, 35, 20, 0.05) 1px, transparent 1px);
+            background-size: 28px 28px;
+            color: #3d2314;
+            overflow-x: hidden;
+        }
+
+        /* تأثير بطاقة المتحف الفاخرة */
+        .museum-card {
+            background: rgba(255, 253, 249, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(201, 162, 94, 0.35);
+            box-shadow: 0 18px 40px -15px rgba(61, 35, 20, 0.12);
+        }
+
+        /* خط فاصل ذهبي */
+        .gold-divider {
+            background: linear-gradient(to left, transparent, #c9a25e, transparent);
+            height: 1px;
+        }
+
+        /* إخفاء شريط التمرير مع إبقاء الوظيفة */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #faf6ef;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c9a25e;
+            border-radius: 10px;
+        }
+
+        .fade-in {
+            animation: fadeIn 1.1s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased relative min-h-screen">
+
+    <!-- رسالة تنبيه لطيفة (بديل alert) -->
+    <div id="toast" class="fixed top-5 left-1/2 transform -translate-x-1/2 z-50 bg-oud text-ivory px-6 py-3 rounded-full shadow-xl border border-softGold/50 transition-all duration-300 opacity-0 pointer-events-none flex items-center gap-2 text-sm font-medium">
+        <span>✦</span>
+        <span id="toast-message">تم الحفظ بنجاح</span>
+    </div>
+
+    <!-- زر التبديل العائم (وضع التعديل / المعاينة) -->
+    <div class="fixed bottom-5 left-5 z-40">
+        <button id="toggle-edit-btn" onclick="toggleEditMode()" class="bg-oud hover:bg-deepOud text-ivory px-5 py-3 rounded-full shadow-2xl border border-softGold transition-all duration-300 flex items-center gap-2 text-sm font-bold transform hover:scale-105 active:scale-95">
+            <svg class="w-5 h-5 text-softGold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+            </svg>
+            <span>وضع التعديل</span>
+        </button>
+    </div>
+
+    <!-- لوحة التحكم والتعديل -->
+    <div id="edit-panel" class="fixed inset-0 z-50 bg-deepOud/60 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-warmPaper w-full max-w-3xl max-h-[90vh] rounded-3xl shadow-2xl border border-softGold/50 flex flex-col overflow-hidden">
+            <!-- رأس لوحة التحكم -->
+            <div class="bg-oud text-ivory px-6 py-4 flex justify-between items-center border-b border-softGold/30">
+                <div>
+                    <h2 class="text-lg font-bold flex items-center gap-2 text-lightGold">
+                        <span>✦</span> لوحة تحكم وتعديل الكتاب
+                    </h2>
+                    <p class="text-xs text-ivory/80">تُحفظ التعديلات تلقائياً في متصفحك</p>
+                </div>
+                <button onclick="toggleEditMode()" class="bg-softGold/20 hover:bg-softGold/40 text-ivory px-4 py-2 rounded-xl text-sm font-bold transition border border-softGold/40">
+                    معاينة بدون تعديل
+                </button>
+            </div>
+
+            <!-- محتوى لوحة التحكم -->
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-8 flex-1">
+                
+                <!-- قسم 1: المعلومات الأساسية -->
+                <div class="bg-ivory p-4 rounded-2xl border border-softGold/30 space-y-4">
+                    <h3 class="font-bold text-oud border-b border-softGold/25 pb-2">1. الأسماء وتاريخ البداية</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-oud/80 mb-1">الاسم الأول</label>
+                            <input type="text" id="input-name1" oninput="updateBasicInfo()" class="w-full p-2.5 rounded-xl border border-softGold/40 focus:border-oud focus:outline-none bg-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-oud/80 mb-1">الاسم الثاني</label>
+                            <input type="text" id="input-name2" oninput="updateBasicInfo()" class="w-full p-2.5 rounded-xl border border-softGold/40 focus:border-oud focus:outline-none bg-white text-sm">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-oud/80 mb-1">العنوان الداخلي للصفحة</label>
+                            <input type="text" id="input-title" oninput="updateBasicInfo()" class="w-full p-2.5 rounded-xl border border-softGold/40 focus:border-oud focus:outline-none bg-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-oud/80 mb-1">تاريخ البداية (لحساب العداد)</label>
+                            <input type="date" id="input-date" oninput="updateBasicInfo()" class="w-full p-2.5 rounded-xl border border-softGold/40 focus:border-oud focus:outline-none bg-white text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-oud/80 mb-1">السطر الافتتاحي</label>
+                        <input type="text" id="input-subtitle" oninput="updateBasicInfo()" class="w-full p-2.5 rounded-xl border border-softGold/40 focus:border-oud focus:outline-none bg-white text-sm">
+                    </div>
+                </div>
+
+                <!-- قسم 2: إدارة اللوحات الثلاث والأبيات الشعرية -->
+                <div class="bg-ivory p-4 rounded-2xl border border-softGold/30 space-y-4">
+                    <div class="flex justify-between items-center border-b border-softGold/25 pb-2">
+                        <h3 class="font-bold text-oud">2. الصور الثلاث والأبيات الشعرية (10 أبيات)</h3>
+                        <button onclick="addNewMemory()" class="bg-oud hover:bg-deepOud text-lightGold px-3 py-1.5 rounded-lg text-xs font-bold transition">
+                            + إضافة لوحة
+                        </button>
+                    </div>
+                    <div id="edit-memories-list" class="space-y-4">
+                        <!-- يتم توليد حقول الصور والأبيات برمجياً -->
+                    </div>
+                </div>
+
+                <!-- قسم 3: التصدير والمشاركة -->
+                <div class="bg-ivory p-4 rounded-2xl border border-softGold/40 space-y-3">
+                    <h3 class="font-bold text-oud border-b border-softGold/25 pb-2">3. التصدير والحفظ</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="downloadStandaloneHTML()" class="flex-1 min-w-[200px] bg-oud hover:bg-deepOud text-lightGold py-3 px-4 rounded-xl text-sm font-bold transition shadow-md flex items-center justify-center gap-2 border border-softGold/50">
+                            <span>📥</span> تحميل الملف جاهز للإرسال
+                        </button>
+                        <button onclick="resetToDefaults()" class="bg-white hover:bg-red-50 text-oud border border-softGold/40 py-3 px-4 rounded-xl text-sm font-bold transition">
+                            استعادة الافتراضي
+                        </button>
+                    </div>
+                    <p class="text-xs text-oud/75 leading-relaxed">
+                        تمت إزالة عنوان الرابط تماماً (وسم &lt;title&gt; فارغ) حتى لا يظهر أي عنوان على التبويب أو عند مشاركة الرابط.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- الواجهة الرئيسية: كتاب آذار 2026 -->
+    <!-- ========================================== -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pb-28">
+
+        <!-- 1. الغلاف الافتتاحي -->
+        <header class="min-h-[85vh] flex flex-col justify-center items-center text-center py-14 fade-in">
+            <div class="text-xs sm:text-sm tracking-[0.25em] text-softGold font-bold uppercase mb-5">
+                ٧ آذار ٢٠٢٦
+            </div>
+
+            <h1 id="display-names" class="font-serif text-5xl sm:text-7xl font-bold text-oud tracking-wide mb-4">
+                زين &amp; لين
+            </h1>
+
+            <div class="flex items-center justify-center gap-4 w-full max-w-xs mx-auto my-4">
+                <div class="gold-divider flex-1"></div>
+                <span class="text-softGold text-lg">✦</span>
+                <div class="gold-divider flex-1"></div>
+            </div>
+
+            <h2 id="display-title" class="font-serif text-2xl sm:text-4xl text-oud/90 mb-4">
+                كتاب آذار — ٢٠٢٦
+            </h2>
+
+            <p id="display-subtitle" class="text-base sm:text-lg text-oud/75 max-w-lg mx-auto leading-relaxed mb-12">
+                توثيق فني للحظاتٍ خُلّدت بيننا منذ السابع من آذار ٢٠٢٦.
+            </p>
+
+            <!-- 2. العداد الزمني منذ 7 آذار 2026 -->
+            <div class="museum-card rounded-3xl p-6 sm:p-8 w-full max-w-2xl mx-auto">
+                <p class="text-xs sm:text-sm font-bold text-softGold tracking-widest mb-5">مضى على بدايتنا معاً:</p>
+                <div class="grid grid-cols-4 gap-2 sm:gap-5" id="countdown-grid">
+                    <div class="bg-ivory rounded-2xl p-3 sm:p-4 border border-softGold/25">
+                        <div id="time-days" class="text-2xl sm:text-4xl font-extrabold text-oud">0</div>
+                        <div class="text-[11px] sm:text-xs font-bold text-oud/60 mt-1">يوماً</div>
+                    </div>
+                    <div class="bg-ivory rounded-2xl p-3 sm:p-4 border border-softGold/25">
+                        <div id="time-hours" class="text-2xl sm:text-4xl font-extrabold text-oud">0</div>
+                        <div class="text-[11px] sm:text-xs font-bold text-oud/60 mt-1">ساعة</div>
+                    </div>
+                    <div class="bg-ivory rounded-2xl p-3 sm:p-4 border border-softGold/25">
+                        <div id="time-minutes" class="text-2xl sm:text-4xl font-extrabold text-oud">0</div>
+                        <div class="text-[11px] sm:text-xs font-bold text-oud/60 mt-1">دقيقة</div>
+                    </div>
+                    <div class="bg-ivory rounded-2xl p-3 sm:p-4 border border-softGold/25">
+                        <div id="time-seconds" class="text-2xl sm:text-4xl font-extrabold text-softGold">0</div>
+                        <div class="text-[11px] sm:text-xs font-bold text-oud/60 mt-1">ثانية</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 3. معرض اللوحات الثلاث والأبيات الشعرية الـ 10 -->
+        <section class="space-y-16 sm:space-y-24 my-8">
+            <div id="memories-timeline" class="space-y-16 sm:space-y-24">
+                <!-- يتم توليد اللوحات هنا برمجياً -->
+            </div>
+        </section>
+
+        <!-- التذييل -->
+        <footer class="text-center pt-14 pb-8 mt-20">
+            <div class="gold-divider w-48 mx-auto mb-8"></div>
+            <p class="font-serif text-2xl text-oud font-bold mb-2">
+                للأبد.. منذ السابع من آذار
+            </p>
+            <p class="text-xs text-oud/50 tracking-widest">
+                زين &amp; لين — ٢٠٢٦
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- البرمجة والمنطق (JavaScript) -->
+    <!-- ========================================== -->
+    <script>
+        const DEFAULT_DATA = {
+            name1: "زين",
+            name2: "لين",
+            title: "كتاب آذار — ٢٠٢٦",
+            subtitle: "توثيق فني للحظاتٍ خُلّدت بيننا منذ السابع من آذار ٢٠٢٦.",
+            startDate: "2026-03-07",
+            memories: [
+                {
+                    id: 1,
+                    date: "اللوحة الأولى",
+                    title: "ظلال الشجر — live the moments",
+                    description: `١. عَـيْـشِـي الـلَّـحَـظَـاتِ يَـا نُـوراً بِـلَـا كَـلَـفِ .. فَالـعُـمْـرُ يَـبْـدَأُ حِـيـنَ الـقَـلْـبُ يَـلْـتَـقِـفِ
+٢. بِـسِـتْـرَةِ الـبَـحْـرِ وَالـغُـصْـنِ الَّـذِي ظَـلَّـتْ .. لَـهَـا خُـيُـوطُ الـضِّـيَـا فِـي رِقَّـةِ الـتُّـحَـفِ
+٣. كَـأَنَّ عَـيْـنَـيْـكِ فِـي تِـلْـكَ الـظِّـلَالِ رُؤًى .. أَوْ بَـسْـمَـةُ الـفَـجْـرِ إِذْ تَـصْـحُـو عَـلَـى الـشَّـرَفِ`,
+                    image: ""
+                },
+                {
+                    id: 2,
+                    date: "اللوحة الثانية",
+                    title: "الغزالة والشمس المرسومة على الكف",
+                    description: `٤. يَـا رِيـمَ غَـابٍ بِـلُـطْـفِ الـرُّوحِ يَـحْـضُـنُـهَـا .. دِفْءُ الـخَـرِيـفِ وَضَـوْءُ الـشَّـمْـسِ فِـي الـكُـلَـفِ
+٥. وَقَـدْ رَسَـمْـتِ عَـلَـى كَـفَّـيْـكِ شَـمْـسَ هَـوًى .. كَـأَنَّـمَـا الـشَّـمْـسُ مِـنْ نُـوْرٍ بِـكَـفِّـكِ فِـي
+٦. لَـهَـا دَلَالُ غَـزَالٍ هَـادِئٍ وَسَـعَـتْ .. فِـيـهِ الـسَّـكِـيـنَـةُ مِـنْ خَـوْفٍ وَمِـنْ وَجَـفِ
+٧. فَـإِنْ غَـمَـزْتِ بَـرَقَ الـحُـسْـنُ الَّـذِي سَـحَـرَتْ .. مِـنْـهُ الـقُـلُـوبُ فَـلَـمْ تَـسْـلَـمْ مِـنَ الـشَّـغَـفِ`,
+                    image: ""
+                },
+                {
+                    id: 3,
+                    date: "اللوحة الثالثة",
+                    title: "الرداء القرمزي",
+                    description: `٨. وَفِـي الـرِّدَاءِ الَّـذِي بِـالـوَرْدِ قَـدْ صُـبِـغَـتْ .. أَلْـوَانُـهُ تُـشْـرِقُ الـدُّنْـيَـا بِـلَـا كَـلَـفِ
+٩. كَـأَنَّـهَـا لُـؤْلُـؤٌ فِـي تَـاجِ مَـمْلَـكَـةٍ .. يُـلْـقِـي الـشَّـعَـاعَ عَـلَـى الْـآفَـاقِ بِـالـتَّـرَفِ
+١٠. شَـعْـرٌ كَـلَـيْـلٍ وَثَـغْـرٌ زَانَـهُ أَدَبٌ .. وَطَـلَّـةٌ جَـمَـعَـتْ مَـعْـنَـى مِـنَ الـشَّـرَفِ`,
+                    image: ""
+                }
+            ]
+        };
+
+        const STORAGE_KEY = "zain_leen_march7_2026_museum";
+        let appData = {};
+
+        function loadData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    appData = JSON.parse(saved);
+                } else {
+                    appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+                }
+            } catch (e) {
+                appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            }
+            // إبقاء عنوان التبويب والرابط فارغاً دائماً
+            document.title = "\u200B";
+            renderAll();
+            populateEditFields();
+        }
+
+        function saveData(showToastMsg = false) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+                if (showToastMsg) showToast("تم الحفظ تلقائياً ✦");
+            } catch (e) {
+                showToast("تنبيه: حجم الصور كبير جداً على ذاكرة المتصفح");
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            const msgEl = document.getElementById("toast-message");
+            msgEl.textContent = msg;
+            toast.classList.remove("opacity-0", "pointer-events-none");
+            setTimeout(() => {
+                toast.classList.add("opacity-0", "pointer-events-none");
+            }, 2600);
+        }
+
+        function renderAll() {
+            document.getElementById("display-names").textContent = `${appData.name1} & ${appData.name2}`;
+            document.getElementById("display-title").textContent = appData.title;
+            document.getElementById("display-subtitle").textContent = appData.subtitle;
+            // الحفاظ على العنوان فارغاً عند كل تحديث
+            document.title = "\u200B";
+
+            renderTimeline();
+            updateTimer();
+        }
+
+        function renderTimeline() {
+            const container = document.getElementById("memories-timeline");
+            container.innerHTML = "";
+
+            if (!appData.memories || appData.memories.length === 0) {
+                container.innerHTML = `<p class="text-center text-oud/50">لا توجد لوحات مضافة حالياً.</p>`;
+                return;
+            }
+
+            appData.memories.forEach((mem) => {
+                const cardHTML = `
+                    <article class="museum-card rounded-3xl overflow-hidden max-w-3xl mx-auto">
+                        ${mem.image ? `
+                            <div class="w-full bg-ivory p-3 sm:p-5 pb-0">
+                                <div class="rounded-2xl overflow-hidden border border-softGold/30 shadow-inner">
+                                    <img src="${mem.image}" alt="" class="w-full max-h-[600px] object-cover mx-auto">
+                                </div>
+                            </div>
+                        ` : `
+                            <div class="p-6 pb-0">
+                                <div class="w-full h-56 sm:h-64 rounded-2xl border-2 border-dashed border-softGold/40 bg-ivory/70 flex flex-col items-center justify-center text-oud/50 gap-2">
+                                    <span class="text-2xl">🖼️</span>
+                                    <p class="text-xs sm:text-sm font-bold">ارفع الصورة من "وضع التعديل" بالأسفل</p>
+                                </div>
+                            </div>
+                        `}
+                        <div class="p-6 sm:p-10 text-center">
+                            <span class="inline-block text-xs font-bold tracking-widest text-softGold mb-2">
+                                ${mem.date || ''}
+                            </span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-oud mb-6">
+                                ${mem.title}
+                            </h3>
+                            <div class="gold-divider w-24 mx-auto mb-6"></div>
+                            <div class="font-serif text-lg sm:text-xl text-oud/90 leading-[2.4] whitespace-pre-line">
+                                ${mem.description}
+                            </div>
+                        </div>
+                    </article>
+                `;
+                container.insertAdjacentHTML("beforeend", cardHTML);
+            });
+        }
+
+        function populateEditFields() {
+            document.getElementById("input-name1").value = appData.name1 || "";
+            document.getElementById("input-name2").value = appData.name2 || "";
+            document.getElementById("input-title").value = appData.title || "";
+            document.getElementById("input-subtitle").value = appData.subtitle || "";
+            document.getElementById("input-date").value = appData.startDate || "2026-03-07";
+            renderEditMemoriesList();
+        }
+
+        function updateBasicInfo() {
+            appData.name1 = document.getElementById("input-name1").value;
+            appData.name2 = document.getElementById("input-name2").value;
+            appData.title = document.getElementById("input-title").value;
+            appData.subtitle = document.getElementById("input-subtitle").value;
+            appData.startDate = document.getElementById("input-date").value;
+            renderAll();
+            saveData(false);
+        }
+
+        function renderEditMemoriesList() {
+            const list = document.getElementById("edit-memories-list");
+            list.innerHTML = "";
+
+            appData.memories.forEach((mem, index) => {
+                const item = document.createElement("div");
+                item.className = "bg-white p-4 rounded-xl border border-softGold/30 space-y-3";
+                item.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-oud">اللوحة رقم ${index + 1}</span>
+                        <button onclick="deleteMemory(${index})" class="text-xs text-red-600 hover:bg-red-50 px-2 py-1 rounded-lg font-bold transition">
+                            حذف
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input type="text" value="${mem.title}" oninput="updateMemoryField(${index}, 'title', this.value)" placeholder="عنوان اللوحة" class="w-full p-2 rounded-lg border border-softGold/40 text-sm focus:border-oud focus:outline-none">
+                        <input type="text" value="${mem.date}" oninput="updateMemoryField(${index}, 'date', this.value)" placeholder="التسمية (مثال: اللوحة الأولى)" class="w-full p-2 rounded-lg border border-softGold/40 text-sm focus:border-oud focus:outline-none">
+                    </div>
+                    <textarea rows="4" oninput="updateMemoryField(${index}, 'description', this.value)" placeholder="الأبيات الشعرية..." class="w-full p-2.5 rounded-lg border border-softGold/40 text-sm font-serif leading-loose focus:border-oud focus:outline-none">${mem.description}</textarea>
+                    
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <label class="cursor-pointer bg-ivory hover:bg-lightGold/30 text-oud px-3 py-1.5 rounded-lg text-xs font-bold border border-softGold/40 transition flex items-center gap-1">
+                            <span>📷 رفع الصورة من الجهاز</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(${index}, this)">
+                        </label>
+                        ${mem.image ? `
+                            <button onclick="removeMemoryImage(${index})" class="text-xs text-oud/60 hover:text-red-600 underline">إزالة الصورة</button>
+                            <img src="${mem.image}" class="h-10 w-10 rounded-lg object-cover border border-softGold/40">
+                        ` : '<span class="text-xs text-oud/40">لا توجد صورة بعد</span>'}
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function updateMemoryField(index, field, value) {
+            appData.memories[index][field] = value;
+            renderTimeline();
+            saveData(false);
+        }
+
+        function addNewMemory() {
+            appData.memories.push({
+                id: Date.now(),
+                date: "لوحة إضافية",
+                title: "ذكرى جديدة",
+                description: "اكتب هنا الأبيات أو الوصف...",
+                image: ""
+            });
+            renderEditMemoriesList();
+            renderTimeline();
+            saveData(true);
+        }
+
+        function deleteMemory(index) {
+            appData.memories.splice(index, 1);
+            renderEditMemoriesList();
+            renderTimeline();
+            saveData(true);
+        }
+
+        function removeMemoryImage(index) {
+            appData.memories[index].image = "";
+            renderEditMemoriesList();
+            renderTimeline();
+            saveData(true);
+        }
+
+        function handleImageUpload(index, input) {
+            const file = input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                appData.memories[index].image = e.target.result;
+                renderEditMemoriesList();
+                renderTimeline();
+                saveData(true);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function toggleEditMode() {
+            const panel = document.getElementById("edit-panel");
+            const isHidden = panel.classList.contains("hidden");
+            if (isHidden) {
+                populateEditFields();
+                panel.classList.remove("hidden");
+                document.body.style.overflow = "hidden";
+            } else {
+                panel.classList.add("hidden");
+                document.body.style.overflow = "";
+                showToast("وضع المعاينة جاهز ✦");
+            }
+        }
+
+        function resetToDefaults() {
+            appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            saveData(false);
+            renderAll();
+            populateEditFields();
+            showToast("تمت استعادة البيانات والأبيات الافتراضية");
+        }
+
+        function downloadStandaloneHTML() {
+            let htmlContent = document.documentElement.outerHTML;
+            const updatedDataStr = JSON.stringify(appData);
+            const scriptToInject = `<script>localStorage.setItem("${STORAGE_KEY}", ${JSON.stringify(updatedDataStr)});<\/script>`;
+            htmlContent = htmlContent.replace("</head>", scriptToInject + "\n</head>");
+
+            const blob = new Blob(["<!DOCTYPE html>\n" + htmlContent], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `2026.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("تم تحميل الملف بدون عنوان جاهز للإرسال ✦");
+        }
+
+        function updateTimer() {
+            const start = new Date(appData.startDate || "2026-03-07").getTime();
+            const now = new Date().getTime();
+            let diff = Math.abs(now - start);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById("time-days").textContent = days;
+            document.getElementById("time-hours").textContent = hours;
+            document.getElementById("time-minutes").textContent = minutes;
+            document.getElementById("time-seconds").textContent = seconds;
+        }
+
+        window.onload = function() {
+            loadData();
+            setInterval(updateTimer, 1000);
+        };
+    </script>
+</body>
+</html>
